@@ -47,6 +47,14 @@ Start the CBP first:
 ```bash
 ./bus 9000 bus.log
 ```
+Or Run the bus in the background
+```bash
+./bus 9000 bus.log &
+```
+Then your shell prompt returns and you can start stations in the same terminal.
+
+If you started it in the background and want to stop it:
+pkill bus
 
 Then start one station process per terminal or machine:
 
@@ -63,7 +71,7 @@ chmod +x run_demo.sh
 ./run_demo.sh
 ```
 
-For a real Linux lab deployment:
+Real Linux lab deployment:
 
 1. Copy the compiled program files to each machine.
 2. Run `bus` on one machine and note its IP address.
@@ -76,6 +84,13 @@ Verified scenarios are included for report submission:
 
 - `scenarios/no_collision/`: one sender delivers a frame to a passive receiver without collision
 - `scenarios/collision/`: two senders contend for the bus and BEBO resolves repeated collisions
+
+- we created the results folders by running the two prepared demo scenarios:
+
+```bash
+./scripts/run_no_collision.sh
+./scripts/run_collision_demo.sh
+```
 
 Linux helpers:
 
