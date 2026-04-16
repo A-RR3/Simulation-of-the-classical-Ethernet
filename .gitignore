@@ -1,0 +1,15 @@
+# Build outputs
+*.exe
+*.out
+*.o
+*.obj
+
+# Scratch logs from ad-hoc local runs
+bus.log
+station1.log
+station2.log
+station3.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
