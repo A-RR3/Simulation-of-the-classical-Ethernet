@@ -3,7 +3,7 @@
 set -eu
 
 BUS_PORT=9002
-OUT_DIR="results/collision"
+OUT_DIR="scenarios_result/collision"
 
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_DIR"/*.log

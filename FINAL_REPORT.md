@@ -141,13 +141,6 @@ gcc -Wall -Wextra -std=c11 -pedantic -o bus bus.c
 gcc -Wall -Wextra -std=c11 -pedantic -o station station.c
 ```
 
-On Windows with MinGW, the build commands are:
-
-```bash
-gcc -Wall -Wextra -std=c11 -pedantic -o bus.exe bus.c -lws2_32
-gcc -Wall -Wextra -std=c11 -pedantic -o station.exe station.c -lws2_32
-```
-
 A typical execution sequence is:
 
 ```bash

@@ -33,13 +33,6 @@ gcc -Wall -Wextra -std=c11 -pedantic -o bus bus.c
 gcc -Wall -Wextra -std=c11 -pedantic -o station station.c
 ```
 
-On Windows with MinGW:
-
-```bash
-gcc -Wall -Wextra -std=c11 -pedantic -o bus.exe bus.c -lws2_32
-gcc -Wall -Wextra -std=c11 -pedantic -o station.exe station.c -lws2_32
-```
-
 ## Run
 
 Start the CBP first:
@@ -100,12 +93,6 @@ chmod +x scripts/run_no_collision.sh scripts/run_collision_demo.sh
 ./scripts/run_collision_demo.sh
 ```
 
-Windows PowerShell helpers:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\run_no_collision.ps1
-powershell -ExecutionPolicy Bypass -File .\scripts\run_collision_demo.ps1
-```
 
 ## Input Format
 

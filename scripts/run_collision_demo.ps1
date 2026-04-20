@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 $busPort = 9002
-$outDir = "results/collision"
+$outDir = "scenarios_result/collision"
 
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 Remove-Item "$outDir\\*.log" -Force -ErrorAction SilentlyContinue

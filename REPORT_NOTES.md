@@ -67,4 +67,4 @@
 1. A no-collision run with two or three stations.
 2. A collision run where two stations start together and BEBO resolves the contention.
 3. The exact input files used.
-4. The generated `bus.log` and station log files.
+4. The generated `bus.log` and station log files as shown in the directory.
