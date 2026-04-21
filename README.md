@@ -6,17 +6,20 @@ This project simulates the classical Ethernet CSMA/CD protocol in C by using:
 - `station`: the Station Process (SP)
 - UDP sockets for inter-process and inter-machine communication
 - `select()` for timed waiting and interrupt-like behavior
-- explicit carrier-sense requests before each transmission attempt
+- small carrier-sense requests to the bus before each transmission attempt, and then sends each frame as two parts.
 
 ## Files
 
 - `bus.c`: implements the CBP
 - `station.c`: implements one SP process
-- `common.h`: shared message formats, timing helpers, and logging helpers
+- `common.h`: describe socket waiting, message sending, and logging support
 - `inputs/`: sample simulation input files
 - `scenarios/`: curated demo scenarios used for report results
 - `scripts/`: helper scripts for Linux and PowerShell demo runs
-- `results/`: generated output logs from verified runs
+- `scenarios_result/`: generated output logs from verified runs
+- `lab_demo/`: images for generated output logs from verified lab runs
+
+key functions in station.c and bus.c describe frame transmission, collision handling, carrier sensing, and forwarding logic.
 
 ## Build
 
@@ -49,7 +52,7 @@ Then your shell prompt returns and you can start stations in the same terminal.
 If you started it in the background and want to stop it:
 pkill bus
 
-Then start one station process per terminal or machine:
+Then start the execution of one station process per terminal or machine, 127.0.0.1 local IP is replaced with bus machine IP on lab computers:
 
 ```bash
 ./station 1 9101 127.0.0.1 9000 inputs/station1.txt station1.log
@@ -69,7 +72,8 @@ Real Linux lab deployment:
 1. Copy the compiled program files to each machine.
 2. Run `bus` on one machine and note its IP address.
 3. Run each `station` on any machine, replacing `127.0.0.1` with the CBP machine IP.
-4. Give every station a unique local UDP port.
+4. Give every station a unique local UDP port so the bus can reply correctly
+5. ports 0–1023 are privileged/system while ports above 1024 are normal user ports. 
 
 ## Demo Scenarios
 
@@ -85,7 +89,7 @@ Verified scenarios are included for report submission:
 ./scripts/run_collision_demo.sh
 ```
 
-Linux helpers:
+Linux permission helper:
 
 ```bash
 chmod +x scripts/run_no_collision.sh scripts/run_collision_demo.sh

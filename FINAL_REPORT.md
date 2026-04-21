@@ -26,6 +26,8 @@ The implementation supports up to ten stations, which matches the practical proj
 
 The project uses UDP sockets for all communication between processes. UDP was selected because it is simple, lightweight, and well suited for packet-style simulation. Each station communicates only with the CBP, and stations do not communicate directly with each other.
 
+The bus process stores at most one in-flight frame at a time, detects collisions during the vulnerable transmission windows, and either forwards the frame parts to the destination station or informs the involved stations of a collision. Binary exponential backoff is implemented by choosing a random number of slot times after each collision, with one slot equal to 100 milliseconds.
+
 The message exchange model is as follows:
 
 1. A station starts and registers itself with the CBP.
@@ -61,6 +63,8 @@ In this project, one slot time is set to `100 ms`, matching the project specific
 ## 7. Interrupt-Like Behavior
 
 The project requires that both stations and the CBP be interruptible while waiting. This was implemented with `select()` on the socket descriptors.
+
+In the station process, select() is used after sending part 1, after sending part 2, and during backoff-related waiting so that collision notifications can be received without blocking the program. In the bus process, select() is used before forwarding frame parts so that the arrival of another station’s frame can interrupt the current transmission and be treated as a collision.
 
 This design has two important benefits:
 
